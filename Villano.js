@@ -13,7 +13,3 @@ Villano.prototype.toString = function () {
     return `Villano: ${this._nombre} 
             Plan Malvado: ${this._planMalvado}`;
 }
-
-Villano.prototype.calcularMediaPoder = function () {
-    return (this._estadisticas._dano + this._estadisticas._fuerza + this._estadisticas._inteligencia + this._estadisticas._velocidad + this._estadisticas._vida) / 5;
-}
