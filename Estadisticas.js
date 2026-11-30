@@ -1,5 +1,7 @@
-export default function Estadisticas (vida, dano, tipo, fuerza, velocidad, inteligencia)  {
+export default class Estadisticas {
 
+
+    constructor(vida, dano, tipo, fuerza, velocidad, inteligencia) {
         this._vida = vida;
         this._dano = dano;
         this._tipo = tipo;
@@ -7,7 +9,6 @@ export default function Estadisticas (vida, dano, tipo, fuerza, velocidad, intel
         this._velocidad = velocidad;
         this._inteligencia = inteligencia;
     }
-/*
 
     get vida() {
         return this._vida;
@@ -57,13 +58,36 @@ export default function Estadisticas (vida, dano, tipo, fuerza, velocidad, intel
         this._inteligencia = value;
     }
 
+    aumentar(nombre, cantidad){
+
+        nombre = nombre.toLowerCase();
+        switch (nombre) {
+            case "vida":
+                this._vida += cantidad;
+                break;
+            case "dano":
+            case "daño":
+                this._dano += cantidad;
+                break;
+            case "fuerza":
+                this._fuerza += cantidad;
+                break;
+            case "velocidad":
+                this._velocidad += cantidad;
+                break;
+            case "inteligencia":
+                this._inteligencia += cantidad;
+                break;
+            default:
+                break;
+        }
+    }
+
+
     toString() {
         return `Tipo: ${this._tipo} | Vida: ${this._vida} | Daño: ${this._dano} | Fuerza: ${this._fuerza} | Velocidad: ${this._velocidad} | Inteligencia: ${this._inteligencia}`;
     }
-*/
-
-
-Estadisticas.prototype.toString = function () {
-    return `Tipo: ${this._tipo} | Vida: ${this._vida} | Daño: ${this._dano} | Fuerza: ${this._fuerza} | Velocidad: ${this._velocidad} | Inteligencia: ${this._inteligencia}`
 }
+
+
 

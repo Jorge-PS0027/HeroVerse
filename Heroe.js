@@ -1,75 +1,76 @@
-export default function Heroe(id, nombre, poder, debilidad, personalidad, estadisticas) {
-    this._id = id;
-    this._nombre = nombre;
-    this._poder = poder;
-    this._debilidad = debilidad;
-    this._personalidad = personalidad;
-    this._estadisticas = estadisticas;
-}
+export default class Heroe {
 
-/*
+    #id;
+    #nombre;
+    #poder;
+    #debilidad;
+    #personalidad;
+    #estadisticas;
+
+
+    constructor(id, nombre, poder, debilidad, personalidad, estadisticas) {
+        this.#id = id;
+        this.#nombre = nombre;
+        this.#poder = poder;
+        this.#debilidad = debilidad;
+        this.#personalidad = personalidad;
+        this.#estadisticas = estadisticas;
+        this._id = id;
+        this._nombre = nombre;
+        this._poder = poder;
+        this._debilidad = debilidad;
+        this._personalidad = personalidad;
+        this._estadisticas = estadisticas;
+    }
+
+    get id() {
+        return this.#id;
+    }
+
+    set id(value) {
+        this.#id = value;
+    }
+
     get nombre() {
-        return this._nombre;
+        return this.#nombre;
     }
 
     set nombre(value) {
-        this._nombre = value;
+        this.#nombre = value;
     }
 
     get poder() {
-        return this._poder;
+        return this.#poder;
     }
 
     set poder(value) {
-        this._poder = value;
+        this.#poder = value;
     }
 
     get debilidad() {
-        return this._debilidad;
+        return this.#debilidad;
     }
 
     set debilidad(value) {
-        this._debilidad = value;
+        this.#debilidad = value;
     }
 
     get personalidad() {
-        return this._personalidad;
+        return this.#personalidad;
     }
 
     set personalidad(value) {
-        this._personalidad = value;
+        this.#personalidad = value;
     }
 
-    get estadisticas() {
-        return this._estadisticas;
-    }
 
-    set estadisticas(value) {
-        this._estadisticas = value;
-    }
-
-    get mediaPoder() {
-        return (this.estadisticas.dano + this.estadisticas.fuerza + this.estadisticas.inteligencia + this.estadisticas.velocidad + this.estadisticas.vida) / 5;
-    }
 
     toString() {
         return `Héroe: ${this._nombre} (${this._personalidad})
                 Poder principal: ${this._poder}
-                Debilidad: ${this._debilidad}
-                -- Atributos de combate --
-                ${this._estadisticas.toString()}`;
+                Debilidad: ${this._debilidad}`
+
     }
-    */
 
-Heroe.prototype.toString = function () {
-    return `Héroe: ${this._nombre} (${this._personalidad})
-                Poder principal: ${this._poder}
-                Debilidad: ${this._debilidad}
-                -- Atributos de combate --
-                ${this._estadisticas.toString()}`;
-}
-
-Heroe.prototype.calcularMediaPoder = function () {
-    return (this._estadisticas._dano + this._estadisticas._fuerza + this._estadisticas._inteligencia + this._estadisticas._velocidad + this._estadisticas._vida) / 5;
 }
 
