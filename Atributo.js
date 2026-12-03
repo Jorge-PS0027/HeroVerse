@@ -1,10 +1,10 @@
-export default class Atributos {
+export default class Atributo {
     #nombre;
     #valor;
-    #maximo;
-    #minimo;
+    #maximo = 100;
+    #minimo = 0;
 
-    constructor(nombre, valor, maximo, minimo) {
+    constructor(nombre, valor, maximo = 100, minimo = 0) {
         this.#nombre = nombre;
         this.#maximo = maximo;
         this.#minimo = minimo;
@@ -34,11 +34,31 @@ export default class Atributos {
     aumentar(cantidad) {
         if (typeof cantidad !== "number" || Number.isNaN(cantidad)) {
             return this.valor;
+        }else if (cantidad < 0){
+            cantidad = cantidad * -1;
         }
 
         const valorTemporal = this.valor + cantidad;
 
-        if (valorTemporal > this.#maximo || valorTemporal < this.#minimo) {
+        if (valorTemporal > this.maximo) {
+            this.valor = this.maximo;
+            return this.maximo;
+        }
+
+        this.valor = valorTemporal;
+        return this.valor;
+    }
+    disminuir(cantidad){
+        if (typeof cantidad !== "number" || Number.isNaN(cantidad)) {
+            return this.valor;
+        }else if (cantidad < 0){
+            cantidad = cantidad * -1;
+        }
+
+        const valorTemporal = this.valor - cantidad;
+
+        if (valorTemporal < this.minimo) {
+            this.valor = this.minimo;
             return this.valor;
         }
 

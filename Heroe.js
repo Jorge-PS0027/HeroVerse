@@ -1,75 +1,51 @@
-export default class Heroe {
-
-    #id;
-    #nombre;
-    #poder;
-    #debilidad;
-    #personalidad;
-    #estadisticas;
+import MetaHumano from "./MetaHumano.js";
+import Especializacion from "./Especializacion.js";
 
 
-    constructor(id, nombre, poder, debilidad, personalidad, estadisticas) {
-        this.#id = id;
-        this.#nombre = nombre;
-        this.#poder = poder;
-        this.#debilidad = debilidad;
-        this.#personalidad = personalidad;
-        this.#estadisticas = estadisticas;
-        this._id = id;
-        this._nombre = nombre;
-        this._poder = poder;
-        this._debilidad = debilidad;
-        this._personalidad = personalidad;
-        this._estadisticas = estadisticas;
-    }
 
-    get id() {
-        return this.#id;
-    }
+export default class Heroe extends MetaHumano {
 
-    set id(value) {
-        this.#id = value;
-    }
+    #especializacion = null
+    constructor(id, nombre, poder, debilidad, personalidad, atributos, habilidades) {
+        super(id, nombre, poder, debilidad, personalidad, atributos, habilidades);
 
-    get nombre() {
-        return this.#nombre;
-    }
-
-    set nombre(value) {
-        this.#nombre = value;
-    }
-
-    get poder() {
-        return this.#poder;
-    }
-
-    set poder(value) {
-        this.#poder = value;
-    }
-
-    get debilidad() {
-        return this.#debilidad;
-    }
-
-    set debilidad(value) {
-        this.#debilidad = value;
-    }
-
-    get personalidad() {
-        return this.#personalidad;
-    }
-
-    set personalidad(value) {
-        this.#personalidad = value;
     }
 
 
+    get especializacion() {
+        return this.#especializacion;
+    }
+
+    set especializacion(value) {
+        this.#especializacion = value;
+    }
+
+    desbloquearRama(rama){
+       if (this.especializacion !== null) return false;
+       if (!(rama instanceof Especializacion))  return false;
+
+       this.especializacion = rama;
+       return true;
+    }
 
     toString() {
-        return `Héroe: ${this._nombre} (${this._personalidad})
-                Poder principal: ${this._poder}
-                Debilidad: ${this._debilidad}`
+        let textoAtributos = "";
 
+        for (let i = 0; i < this.atributos.length; i++) {
+            if (i > 0) {
+                textoAtributos += ", ";
+            }
+            textoAtributos += this.atributos[i].toString();
+        }
+
+        if (textoAtributos === "") {
+            textoAtributos = "Ninguno";
+        }
+
+        return `Héroe: ${this.nombre} (${this.personalidad})
+                Poder principal: ${this.poder}
+                Debilidad: ${this.debilidad}
+                Atributos: ${textoAtributos}`;
     }
 
 }

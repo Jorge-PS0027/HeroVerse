@@ -1,70 +1,16 @@
 
-export default class Villano {
-    #id;
-    #nombre;
-    #poder;
-    #debilidad;
-    #personalidad;
-    #estadisticas;
+import MetaHumano from "./MetaHumano.js";
+
+export default class Villano extends MetaHumano {
+
     #planMalvado;
 
     constructor(id, nombre, poder, debilidad, personalidad, estadisticas, planMalvado) {
-        this.#id = id;
-        this.#nombre = nombre;
-        this.#poder = poder;
-        this.#debilidad = debilidad;
-        this.#personalidad = personalidad;
-        this.#estadisticas = estadisticas;
-        this.#planMalvado = planMalvado;
+       super(id, nombre, poder, debilidad, personalidad, estadisticas);
+       this.#planMalvado = planMalvado;
+        this._planMalvado = planMalvado;
     }
 
-    get id() {
-        return this.#id;
-    }
-
-    set id(value) {
-        this.#id = value;
-    }
-
-    get nombre() {
-        return this.#nombre;
-    }
-
-    set nombre(value) {
-        this.#nombre = value;
-    }
-
-    get poder() {
-        return this.#poder;
-    }
-
-    set poder(value) {
-        this.#poder = value;
-    }
-
-    get debilidad() {
-        return this.#debilidad;
-    }
-
-    set debilidad(value) {
-        this.#debilidad = value;
-    }
-
-    get personalidad() {
-        return this.#personalidad;
-    }
-
-    set personalidad(value) {
-        this.#personalidad = value;
-    }
-
-    get estadisticas() {
-        return this.#estadisticas;
-    }
-
-    set estadisticas(value) {
-        this.#estadisticas = value;
-    }
 
     get planMalvado() {
         return this.#planMalvado;
@@ -75,10 +21,28 @@ export default class Villano {
     }
 
     toString() {
-        return `Villano: ${this.#nombre} (${this.#personalidad})
-                Poder principal: ${this.#poder}
-                Debilidad: ${this.#debilidad}
-                Plan malvado: ${this.#planMalvado}`;
+
+        let textoAtributos = "";
+
+        for (let i = 0; i < this.atributos.length; i++) {
+            if (i > 0) {
+                textoAtributos += ", ";
+            }
+            textoAtributos += this.atributos[i].toString();
+        }
+
+        if (textoAtributos === "") {
+            textoAtributos = "Ninguno";
+        }
+
+
+// cuidado plan malvado con habilidad de metahumano
+        return `Villano: ${this.nombre} (${this.personalidad})
+                Poder principal: ${this.poder}
+                Debilidad: ${this.debilidad}
+                Plan malvado: ${this.planMalvado}
+                Atributos: ${textoAtributos}`;
+
     }
 }
 
