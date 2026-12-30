@@ -1,17 +1,9 @@
+import Atributo from "./domain/Atributo.js";
+import Habilidad from "./domain/Habilidad.js";
+import Heroe from "./domain/Heroe.js";
+import Villano from "./domain/Villano.js";
+import { initEventos } from "./ui/events.js";
 
-import Atributo from "./Atributo.js";
-import Habilidad from "./Habilidad.js";
-import Heroe from "./Heroe.js";
-import Villano from "./Villano.js";
-import Equipo from "./Equipo.js";
-import Especializacion from "./Especializacion.js";
-import Tanque from "./ramas/Tanque.js";
-import Velocista from "./ramas/Velocista.js";
-import Telequinetico from "./ramas/Telequinetico.js";
-import ControlElemental from "./ramas/ControlElemental.js";
-import EspecialistaEnSituacionesAbsurdas from "./ramas/EspecialistaEnSituacionesAbsurdas.js";
-
-console.log("=== 1. CATÁLOGO DE HÉROES Y VILLANOS ===");
 // 1. Lamine Tamal
 const heroe1 = new Heroe(
     1,
@@ -118,31 +110,18 @@ const villano1 = new Villano(
 const catalogoHeroes = [heroe1, heroe2, heroe3, heroe4, heroe5];
 const catalogoVillanos = [villano1];
 
-function ignorarMayusculas(texto) {
-    return texto.toLocaleLowerCase();
-}
+initEventos(catalogoHeroes, catalogoVillanos);
 
-function buscarHeroes(nombre, catalogo) {
-    for (let i = 0; i < catalogo.length; i++) {
-        if (ignorarMayusculas(nombre) === ignorarMayusculas(catalogo[i].nombre)) {
-            return catalogo[i];
-        }
-    }
-    return null;
-}
 
-function filtrarPorAtributoMinimo(nombreAtributo, valorMinimo, catalogo) {
-    const filtrados = [];
-    for (const personaje of catalogo) {
-        const attr = personaje.atributos?.find(
-            (a) => ignorarMayusculas(a.nombre) === ignorarMayusculas(nombreAtributo)
-        );
-        if (attr && attr.valor > valorMinimo) {
-            filtrados.push(personaje);
-        }
-    }
-    return filtrados;
-}
+/*
+
+import Especializacion from "./domain/Especializacion.js";
+import Tanque from "./domain/ramas/Tanque.js";
+import Velocista from "./domain/ramas/Velocista.js";
+import Telequinetico from "./domain/ramas/Telequinetico.js";
+import ControlElemental from "./domain/ramas/ControlElemental.js";
+import EspecialistaEnSituacionesAbsurdas from "./domain/ramas/EspecialistaEnSituacionesAbsurdas.js";
+
 
 console.log("Buscar 'señor siesta':", buscarHeroes("señor siesta", catalogoHeroes)?.nombre);
 console.log("Héroes con Velocidad > 80:", filtrarPorAtributoMinimo("Velocidad", 80, catalogoHeroes).map((h) => h.nombre));
@@ -195,3 +174,5 @@ const equipoPrueba = Equipo.crearConMiembros("Liga de Prueba", [
 
 console.log("Equipo creado:", equipoPrueba);
 console.log(equipoPrueba.toString());
+
+*/

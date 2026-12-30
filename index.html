@@ -1,10 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeroVerse — Panel de Administración</title>
 </head>
 <body>
-<script type="module" src="main.js"></script>
+
+<header>
+    <h1>HeroVerse</h1>
+    <nav id="nav-secciones">
+            <button type="button" data-seccion="sec-gestion">Gestión</button>
+            <button type="button" data-seccion="sec-busquedas">Filtros y búsquedas</button>
+            <button type="button" data-seccion="sec-fun">Zona de caos</button>
+            <button type="button" data-seccion="todas">Ver todo</button>
+    </nav>
+</header>
+
+
+<main>
+    <section id="sec-gestion" data-view="alta">
+        <h2>Gestión de Héroes</h2>
+
+        <form id="form-crear">
+            <h3>Crear héroe</h3>
+            <input type="text" name="id" placeholder="ID (ej: 1)" required />
+            <input type="text" name="nombre" placeholder="Nombre" required />
+            <input type="text" name="poder" placeholder="Poder" required />
+            <input type="text" name="debilidad" placeholder="Debilidad" required />
+            <input type="text" name="personalidad" placeholder="Personalidad" required />
+            <button type="submit">Crear</button>
+        </form>
+
+        <form id="form-editar">
+            <h3>Editar héroe por ID</h3>
+            <input type="text" name="id" placeholder="ID del héroe a editar" required />
+            <input type="text" name="nombre" placeholder="Nuevo nombre" />
+            <input type="text" name="poder" placeholder="Nuevo poder" />
+            <input type="text" name="debilidad" placeholder="Nueva debilidad" />
+            <input type="text" name="personalidad" placeholder="Nueva personalidad" />
+            <button type="submit">Guardar cambios</button>
+        </form>
+
+        <form id="form-eliminar">
+            <h3>Eliminar héroe por ID</h3>
+            <input type="text" name="id" placeholder="ID del héroe a eliminar" required />
+            <button type="submit">Eliminar</button>
+        </form>
+    </section>
+
+    <section id="sec-busquedas">
+        <h2>Filtros y búsquedas</h2>
+
+        <form id="form-buscar-id">
+            <input type="number" name="id" placeholder="ID del héroe" required />
+            <button type="submit">Buscar ID</button>
+        </form>
+
+        <form id="form-buscar-texto">
+            <input type="text" name="texto" placeholder="Nombre, poder o personalidad" />
+            <button type="submit">Buscar texto</button>
+        </form>
+
+        <form id="form-filtro-atributo">
+            <select name="atributo">
+                <option value="Fuerza">Fuerza</option>
+                <option value="Agilidad">Agilidad</option>
+                <option value="Resistencia">Resistencia</option>
+                <option value="Velocidad">Velocidad</option>
+                <option value="Estrategia">Estrategia</option>
+            </select>
+            <input type="number" name="minimo" placeholder="Mínimo (ej: 90)" required />
+            <button type="submit">Filtrar</button>
+        </form>
+    </section>
+
+    <section id="sec-fun">
+        <h2>Zona de caos</h2>
+        <button type="button" id="btn-no-pulsar">NO PULSAR</button>
+        <div id="log-caos"></div>
+    </section>
+
+
+    <dialog id="modal-heroe">
+        <div id="ficha-heroe"></div>
+        <button type="button" id="cerrar-modal">Cerrar</button>
+    </dialog>
+</main>
+
+<script type="module" src="./main.js"></script>
 </body>
 </html>
